@@ -56,6 +56,23 @@ a { color: inherit; text-underline-offset: 0.25em; }
 }
 .skip-link:focus { left: 0.5rem; }
 
+/* ---------- Buttons ---------- */
+/* Every button is a small bottle: --liquid is the perfume, --level is how full it is. */
+.button, .filters button {
+  --level: 0%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid;
+  border-radius: 0.75rem;
+  background: linear-gradient(var(--liquid), var(--liquid)) bottom / 100% var(--level) no-repeat;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-size 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s, border-color 0.2s, transform 0.1s;
+}
+.button:active, .filters button:active { transform: translateY(2px); }
+
 /* ---------- Hero ---------- */
 .hero {
   --hero-bg: #dfe36a;
@@ -158,19 +175,16 @@ h1 { font-size: clamp(2.75rem, 6vw, 5.75rem); }
 .stage-texts p { grid-area: 1 / 1; visibility: hidden; }
 
 .button {
-  display: inline-flex;
-  align-items: center;
+  --liquid: var(--hero-liquid);
   min-height: 3.25rem;
   margin-top: 1.75rem;
   padding: 0 1.75rem;
-  border: 2px solid var(--hero-ink);
-  background: var(--hero-ink);
+  border-color: var(--hero-ink);
+  background-color: var(--hero-ink);
   color: var(--hero-bg);
   font-weight: 700;
-  text-decoration: none;
-  transition: background-color 0.2s, color 0.2s;
 }
-.button:hover { background: transparent; color: var(--hero-ink); }
+.button:hover, .button:focus-visible { --level: 100%; color: var(--ink); }
 .button:focus-visible { outline-color: var(--hero-ink); }
 
 .hero-art {
@@ -213,18 +227,27 @@ h1 { font-size: clamp(2.75rem, 6vw, 5.75rem); }
 
 .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .filters button {
+  --level: 14%;
   min-height: 2.75rem;
   padding: 0 1.125rem;
-  border: 2px solid var(--ink);
-  background: transparent;
+  border-color: #85718c;
+  background-color: #fff;
   color: var(--ink);
-  font: inherit;
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
 }
-.filters button:hover { background: #ece4ef; }
-.filters button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.filters button:focus-visible { outline-color: var(--ink); }
+.filters [data-family="All"] { --liquid: #d3bddb; }
+.filters [data-family="Fresh"] { --liquid: #dfe36a; }
+.filters [data-family="Floral"] { --liquid: #f3a3b4; }
+.filters [data-family="Warm"] { --liquid: #e8a04e; }
+
+.filters button:hover, .filters button:focus-visible { --level: 50%; border-color: var(--ink); }
+/* The selected filter is full and has a thicker, darker edge. */
+.filters button[aria-pressed="true"] {
+  --level: 100%;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.filters button:focus-visible { outline-color: var(--ink); outline-offset: 2px; }
+.filters button[aria-pressed="true"]:focus-visible { outline-offset: 4px; }
 
 /* The tiles touch, so each row looks like one long shelf. */
 .shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 3rem; }
