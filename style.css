@@ -1,0 +1,307 @@
+/* ---------- Colours and basics ---------- */
+:root {
+  --ink: #2a1230;
+  --ink-soft: #64506a;
+  --page: #fbf9fc;
+  --line: #ddd3e1;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --font: "Ysabeau Office", Optima, Candara, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 500 1.1875rem/1.5 var(--font);
+}
+
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+h1, h2 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
+h3 { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+
+a { color: inherit; text-underline-offset: 0.25em; }
+
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  left: -100vw;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: #fff;
+}
+.skip-link:focus { left: 0.5rem; }
+
+/* ---------- Hero ---------- */
+.hero {
+  --hero-bg: #dfe36a;
+  --hero-ink: var(--ink);
+  --hero-liquid: #f2c71d;
+  display: flex;
+  flex-direction: column;
+  min-height: min(100svh, 60rem);
+  overflow: hidden;
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  transition: background-color 0.7s, color 0.7s;
+}
+
+/* The chosen time sets the colours for the whole hero. */
+.hero:has(#stage-heart:checked) {
+  --hero-bg: #f6b3c1;
+  --hero-liquid: #ee7f9b;
+}
+.hero:has(#stage-base:checked) {
+  --hero-bg: #3b1638;
+  --hero-ink: #fdeedd;
+  --hero-liquid: #e8a04e;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2rem;
+  padding: 1rem var(--gutter);
+}
+.site-header nav { display: flex; gap: 1.75rem; }
+.site-header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+.site-header nav a:hover { text-decoration: underline; }
+
+.wordmark { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
+
+.hero-main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: 1rem var(--gutter) 3rem;
+}
+
+h1 { font-size: clamp(2.75rem, 6vw, 5.75rem); }
+
+.timeline {
+  max-width: 32rem;
+  margin: clamp(1.75rem, 4vh, 3rem) 0 0;
+  padding: 0;
+  border: 0;
+}
+.timeline legend { padding: 0; text-wrap: balance; }
+
+.stops {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 0.75rem;
+}
+/* The line that joins the three times. */
+.stops::before {
+  content: "";
+  position: absolute;
+  top: 1.0625rem;
+  right: 33.33%;
+  left: 0.5rem;
+  height: 2px;
+  background: currentColor;
+}
+.stops label { position: relative; padding: 0.375rem 0; cursor: pointer; }
+.stops input {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0 0 0.375rem;
+  appearance: none;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: var(--hero-bg);
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.7s, box-shadow 0.2s;
+}
+.stops input:checked { background: currentColor; box-shadow: inset 0 0 0 4px var(--hero-bg); }
+.stops input:checked + span { font-weight: 700; }
+.stops label:hover span { text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* All three texts share one grid cell, so the page does not jump. */
+.stage-texts { display: grid; max-width: 32rem; margin-top: 1rem; }
+.stage-texts p { grid-area: 1 / 1; visibility: hidden; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  margin-top: 1.75rem;
+  padding: 0 1.75rem;
+  border: 2px solid var(--hero-ink);
+  background: var(--hero-ink);
+  color: var(--hero-bg);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+.button:hover { background: transparent; color: var(--hero-ink); }
+.button:focus-visible { outline-color: var(--hero-ink); }
+
+.hero-art {
+  width: 100%;
+  max-width: 42rem;
+  max-height: 78svh;
+  justify-self: center;
+  overflow: visible;
+}
+.hero-liquid { fill: var(--hero-liquid); transition: fill 0.7s; }
+.bottle-label { font: 700 44px var(--font); }
+.bottle-label text { visibility: hidden; }
+
+.disc {
+  opacity: 0;
+  transform: rotate(-50deg) scale(0.82);
+  transition: opacity 0.45s, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Show only the text and picture that match the chosen time. */
+.hero:has(#stage-top:checked) .for-top,
+.hero:has(#stage-heart:checked) .for-heart,
+.hero:has(#stage-base:checked) .for-base {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Perfumes ---------- */
+.perfumes { padding: clamp(4rem, 9vw, 7rem) var(--gutter); }
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filters button {
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.filters button:hover { background: #ece4ef; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.filters button:focus-visible { outline-color: var(--ink); }
+
+/* The tiles touch, so each row looks like one long shelf. */
+.shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 3rem; }
+
+.tile {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  aspect-ratio: 1 / 1.05;
+  background: var(--tile);
+  box-shadow: inset 0 -2.75rem rgb(42 18 48 / 0.14);
+}
+.tile svg { width: 56%; margin-bottom: 1.375rem; }
+
+.card-text {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.125rem 1rem;
+  padding: 1rem 1.5rem 0 0;
+}
+.price { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+.notes, .size { color: var(--ink-soft); }
+.price, .size { text-align: right; }
+
+/* ---------- Strength guide ---------- */
+.strength {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+  padding: clamp(4rem, 9vw, 7rem) var(--gutter);
+  background: #f0e8f2;
+}
+.strength-intro p { max-width: 26rem; margin-top: 1.25rem; }
+
+.bars { display: grid; gap: 1.75rem; }
+.bars li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0.5rem 1rem; }
+.bar {
+  grid-column: 1 / -1;
+  /* 10 hours fills the whole row. */
+  width: calc(var(--hours) * 10%);
+  white-space: nowrap;
+  padding: 0.75rem 1rem;
+  background: var(--bar);
+  font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 2.5rem var(--gutter);
+  background: var(--ink);
+  color: #fdeedd;
+}
+.site-footer a { padding: 0.5rem 0; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 52rem) {
+  .hero-main { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .hero-art { max-width: 26rem; }
+  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strength { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 34rem) {
+  body { font-size: 1.125rem; }
+  .shelf { row-gap: 2rem; }
+  .card-text { grid-template-columns: 1fr; padding-right: 0.75rem; }
+  .card-text h3, .price { font-size: 1.25rem; }
+  .price, .size { text-align: left; }
+}
+
+/* ---------- For people who turn animations off ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}

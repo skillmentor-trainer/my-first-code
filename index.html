@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfume Shop</title>
+  <meta name="description" content="Browse fresh, floral and warm perfumes, and see how each one changes from the first spray to six hours later.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='2' width='10' height='8' rx='1' fill='%232a1230'/%3E%3Crect x='5' y='11' width='22' height='19' rx='3' fill='%23e4587a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau+Office:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#perfumes">Skip to the perfumes</a>
+
+  <!-- HERO: the three radio buttons change the colours and the picture (see style.css) -->
+  <header class="hero" id="top">
+    <div class="site-header">
+      <a class="wordmark" href="index.html">Perfume Shop</a>
+      <nav aria-label="Main">
+        <a href="#perfumes">Perfumes</a>
+        <a href="#strength">Strength guide</a>
+      </nav>
+    </div>
+
+    <div class="hero-main">
+      <div class="hero-text">
+        <h1>Find a perfume you’ll still love six hours later.</h1>
+
+        <fieldset class="timeline">
+          <legend>A perfume changes while you wear it. Pick a time:</legend>
+          <div class="stops">
+            <label><input type="radio" name="stage" id="stage-top" aria-describedby="text-top" checked><span>First spray</span></label>
+            <label><input type="radio" name="stage" id="stage-heart" aria-describedby="text-heart"><span>1 hour</span></label>
+            <label><input type="radio" name="stage" id="stage-base" aria-describedby="text-base"><span>6 hours</span></label>
+          </div>
+        </fieldset>
+
+        <div class="stage-texts">
+          <p id="text-top" class="for-top"><strong>Top notes.</strong> Lemon, bergamot and mint. Bright and sharp, and the first to fade.</p>
+          <p id="text-heart" class="for-heart"><strong>Heart notes.</strong> Rose, jasmine and lavender. The main character of the perfume.</p>
+          <p id="text-base" class="for-base"><strong>Base notes.</strong> Vanilla, musk and sandalwood. What stays on your skin at the end of the day.</p>
+        </div>
+
+        <a class="button" href="#perfumes">See the perfumes</a>
+      </div>
+
+      <svg class="hero-art" viewBox="-300 -300 600 600" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="segment" d="M0-30 L-56-212 Q-60-234 -40-239 Q0-249 40-239 Q60-234 56-212 Z"/>
+          <path id="petal" d="M0 0 C-125-80 -120-262 0-288 C120-262 125-80 0 0 Z"/>
+          <g id="petal-ring">
+            <use href="#petal"/><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/>
+            <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/>
+          </g>
+        </defs>
+
+        <!-- Lemon slice -->
+        <g class="disc for-top">
+          <circle r="288" fill="#f2c71d"/>
+          <circle r="266" fill="#fffbe0"/>
+          <g fill="#f7dc3f">
+            <use href="#segment"/><use href="#segment" transform="rotate(36)"/><use href="#segment" transform="rotate(72)"/><use href="#segment" transform="rotate(108)"/><use href="#segment" transform="rotate(144)"/>
+            <use href="#segment" transform="rotate(180)"/><use href="#segment" transform="rotate(216)"/><use href="#segment" transform="rotate(252)"/><use href="#segment" transform="rotate(288)"/><use href="#segment" transform="rotate(324)"/>
+          </g>
+        </g>
+
+        <!-- Rose -->
+        <g class="disc for-heart" stroke="#a81f49" stroke-opacity=".35" stroke-width="2">
+          <use href="#petal-ring" fill="#d93a66"/>
+          <use href="#petal-ring" fill="#e4587a" transform="rotate(22.5) scale(.8)"/>
+          <use href="#petal-ring" fill="#c92c59" transform="scale(.58)"/>
+          <use href="#petal-ring" fill="#a81f49" transform="rotate(22.5) scale(.36)"/>
+        </g>
+
+        <!-- Slice of sandalwood -->
+        <g class="disc for-base" fill="none" stroke="#a45a2a" stroke-width="5">
+          <ellipse rx="288" ry="278" transform="rotate(20)" fill="#7a3b1f" stroke="none"/>
+          <ellipse rx="268" ry="257" transform="rotate(20)" fill="#d9964f" stroke="none"/>
+          <ellipse cx="4" cy="3" rx="238" ry="226" transform="rotate(34)"/>
+          <ellipse cx="8" cy="5" rx="206" ry="199" transform="rotate(12)" stroke-width="9"/>
+          <ellipse cx="10" cy="9" rx="176" ry="164" transform="rotate(50)"/>
+          <ellipse cx="14" cy="10" rx="146" ry="139" transform="rotate(25)"/>
+          <ellipse cx="16" cy="12" rx="112" ry="103" transform="rotate(60)" stroke-width="8"/>
+          <ellipse cx="18" cy="14" rx="78" ry="72" transform="rotate(10)"/>
+          <ellipse cx="20" cy="14" rx="44" ry="39" transform="rotate(40)"/>
+          <path d="M150-60 L262-104" stroke="#7a3b1f" stroke-width="7" stroke-linecap="round"/>
+        </g>
+
+        <!-- Bottle -->
+        <g>
+          <rect x="-46" y="-226" width="92" height="92" rx="6" fill="#2a1230"/>
+          <rect x="-34" y="-226" width="12" height="92" fill="#fff" opacity=".16"/>
+          <rect x="-28" y="-134" width="56" height="26" fill="#cfc4d4"/>
+          <rect x="-128" y="-110" width="256" height="330" rx="22" fill="#fff" opacity=".62"/>
+          <rect class="hero-liquid" x="-106" y="-52" width="212" height="246" rx="8"/>
+          <rect x="-114" y="-94" width="10" height="292" rx="5" fill="#fff" opacity=".85"/>
+          <rect x="-66" y="10" width="132" height="104" fill="#fff"/>
+        </g>
+        <g class="bottle-label" text-anchor="middle" fill="#2a1230">
+          <text class="for-top" y="75">Top</text>
+          <text class="for-heart" y="75">Heart</text>
+          <text class="for-base" y="75">Base</text>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PERFUMES: the cards are made by script.js -->
+    <section class="perfumes" id="perfumes" aria-labelledby="perfumes-title">
+      <div class="section-head">
+        <h2 id="perfumes-title">Perfumes</h2>
+        <div class="filters" role="group" aria-label="Filter by scent">
+          <button type="button" data-family="All" aria-pressed="true">All</button>
+          <button type="button" data-family="Fresh" aria-pressed="false">Fresh</button>
+          <button type="button" data-family="Floral" aria-pressed="false">Floral</button>
+          <button type="button" data-family="Warm" aria-pressed="false">Warm</button>
+        </div>
+      </div>
+      <p class="visually-hidden" id="result-count" aria-live="polite"></p>
+      <ul class="shelf" id="shelf"></ul>
+      <noscript><p>Please turn on JavaScript to see the perfumes.</p></noscript>
+    </section>
+
+    <!-- STRENGTH GUIDE -->
+    <section class="strength" id="strength" aria-labelledby="strength-title">
+      <div class="strength-intro">
+        <h2 id="strength-title">How long should it last?</h2>
+        <p>The name on the box tells you how much perfume oil is inside. More oil usually means it lasts longer and costs more.</p>
+        <p>These are typical figures. Your skin, the weather and the perfume itself all make a difference.</p>
+      </div>
+      <ul class="bars">
+        <li style="--hours: 2; --bar: #dfe36a"><h3>Eau de cologne</h3><span>2–4% oil</span><div class="bar">About 2 hours</div></li>
+        <li style="--hours: 4; --bar: #f3a3b4"><h3>Eau de toilette</h3><span>5–15% oil</span><div class="bar">About 4 hours</div></li>
+        <li style="--hours: 7; --bar: #e8a04e"><h3>Eau de parfum</h3><span>15–20% oil</span><div class="bar">About 7 hours</div></li>
+        <li style="--hours: 10; --bar: #c9713f"><h3>Parfum</h3><span>20–30% oil</span><div class="bar">About 10 hours</div></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="wordmark">Perfume Shop</p>
+    <p>This shop is still being built. The perfumes and prices shown are samples.</p>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <!-- Bottle shapes used by the cards. Each one takes its colour from --liquid. -->
+  <svg width="0" height="0" class="visually-hidden" aria-hidden="true" focusable="false">
+    <symbol id="bottle-square" viewBox="0 0 200 260">
+      <rect x="70" y="18" width="60" height="56" rx="4" fill="#2a1230"/><rect x="82" y="74" width="36" height="16" fill="#cfc4d4"/>
+      <rect x="22" y="88" width="156" height="172" rx="12" fill="#fff" opacity=".6"/>
+      <rect x="36" y="116" width="128" height="128" rx="5" fill="var(--liquid)"/>
+      <rect x="29" y="100" width="6" height="144" rx="3" fill="#fff" opacity=".9"/><rect x="66" y="152" width="68" height="52" fill="#fff"/>
+    </symbol>
+    <symbol id="bottle-tall" viewBox="0 0 200 260">
+      <rect x="58" y="2" width="84" height="62" rx="4" fill="#fff"/><rect x="70" y="2" width="8" height="62" fill="#2a1230" opacity=".12"/>
+      <rect x="58" y="68" width="84" height="192" rx="6" fill="#fff" opacity=".6"/>
+      <rect x="70" y="92" width="60" height="154" rx="3" fill="var(--liquid)"/>
+      <rect x="62" y="78" width="5" height="166" rx="2.5" fill="#fff" opacity=".9"/><rect x="84" y="118" width="32" height="96" fill="#fff"/>
+    </symbol>
+    <symbol id="bottle-round" viewBox="0 0 200 260">
+      <circle cx="100" cy="36" r="30" fill="#2a1230"/><circle cx="90" cy="27" r="7" fill="#fff" opacity=".3"/><rect x="82" y="64" width="36" height="22" fill="#cfc4d4"/>
+      <path d="M58 260 A94 94 0 1 1 142 260 Z" fill="#fff" opacity=".6"/>
+      <path d="M31 146 H169 A76 76 0 0 1 137 246 H63 A76 76 0 0 1 31 146 Z" fill="var(--liquid)"/>
+      <circle cx="100" cy="192" r="28" fill="#fff"/>
+    </symbol>
+    <symbol id="bottle-arch" viewBox="0 0 200 260">
+      <rect x="76" y="6" width="48" height="50" rx="24" fill="#fff"/><rect x="84" y="52" width="32" height="16" fill="#cfc4d4"/>
+      <path d="M36 260 V130 A64 64 0 0 1 164 130 V260 Z" fill="#fff" opacity=".6"/>
+      <path d="M50 246 V134 H150 V246 Z" fill="var(--liquid)"/>
+      <rect x="42" y="130" width="5" height="114" rx="2.5" fill="#fff" opacity=".9"/><path d="M74 226 V176 A26 26 0 0 1 126 176 V226 Z" fill="#fff"/>
+    </symbol>
+    <symbol id="bottle-wide" viewBox="0 0 200 260">
+      <rect x="62" y="66" width="76" height="44" rx="3" fill="#2a1230"/><rect x="80" y="110" width="40" height="14" fill="#cfc4d4"/>
+      <path d="M26 122 H174 L192 150 V260 H8 V150 Z" fill="#fff" opacity=".6"/>
+      <path d="M22 160 H178 V246 H22 Z" fill="var(--liquid)"/>
+      <rect x="13" y="156" width="5" height="90" rx="2.5" fill="#fff" opacity=".9"/><rect x="58" y="182" width="84" height="42" fill="#fff"/>
+    </symbol>
+    <symbol id="bottle-facet" viewBox="0 0 200 260">
+      <path d="M78 4 H122 L134 26 L122 62 H78 L66 26 Z" fill="#fff"/><path d="M78 4 L90 26 L78 62 L66 26 Z" fill="#2a1230" opacity=".12"/><rect x="82" y="62" width="36" height="14" fill="#cfc4d4"/>
+      <path d="M62 74 H138 L176 128 L150 260 H50 L24 128 Z" fill="#fff" opacity=".6"/>
+      <path d="M41 136 H159 L139 246 H61 Z" fill="var(--liquid)"/>
+      <path d="M62 74 L78 128 L68 260 H50 L24 128 Z" fill="#fff" opacity=".28"/><path d="M100 158 L126 188 L100 218 L74 188 Z" fill="#fff"/>
+    </symbol>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>

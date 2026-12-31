@@ -6,11 +6,11 @@ This is my first GitHub project, and I am using it to learn how to build a real 
 
 ## Project status
 
-🚧 **Just getting started.** The shop's code has not been added yet. The list below is the plan, and I will tick items off as I build them.
+🚧 **In progress.** The home page is ready. It shows six sample perfumes with made-up names and prices, and you can filter them by scent. Buying is not possible yet. I will tick items off the list below as I build them.
 
 ## Planned features
 
-- [ ] Home page that introduces the shop
+- [x] Home page that introduces the shop
 - [ ] Perfume list with a photo, name, brand and price
 - [ ] Details page for each perfume, with its size and scent notes
 - [ ] Search, and filters such as brand, price and scent family
@@ -41,4 +41,14 @@ git clone https://github.com/skillmentor-trainer/my-first-code.git
 cd my-first-code
 ```
 
-There is nothing to run yet. Steps for opening the shop will go here once the first page is added.
+Then open `index.html` in your browser. There is nothing to install.
+
+## Files
+
+| File | What it does |
+| --- | --- |
+| `index.html` | The content of the home page |
+| `style.css` | The colours, fonts and layout |
+| `script.js` | The list of perfumes and the scent filter |
+
+To change the perfumes or prices, edit the list at the top of `script.js`.
